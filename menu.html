@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <link rel="stylesheet" href="Nird%20style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIRD QUEST - Select Mission</title>
+</head>
+<body>
+<div class="crt-overlay"></div>
+<div id="game-cabinet">
+  <section id="screen-select" class="screen">
+    <h2 class="select-title">SELECT YOUR MISSION</h2>
+    <div class="fighters-grid">
+      <div class="fighter-card" onclick="window.location.href='stage.html?mission=context'">
+        <div class="fighter-icon">👾</div>
+        <div class="arcade-font fighter-name">CONTEXTE</div>
+        <p style="font-size:0.8rem; color:#666;">Obsolescence & Big Tech</p>
+      </div>
+      <div class="fighter-card" onclick="window.location.href='stage.html?mission=actors'">
+        <div class="fighter-icon">🛡️</div>
+        <div class="arcade-font fighter-name">LES ACTEURS</div>
+        <p style="font-size:0.8rem; color:#666;">Lycée Carnot</p>
+      </div>
+      <div class="fighter-card" onclick="window.location.href='stage.html?mission=actions'">
+        <div class="fighter-icon">🧱</div>
+        <div class="arcade-font fighter-name">LA RIPOSTE</div>
+        <p style="font-size:0.8rem; color:#666;">Linux & Réemploi</p>
+      </div>
+      <div class="fighter-card" onclick="window.location.href='stage.html?mission=resources'">
+        <div class="fighter-icon">🍒</div>
+        <div class="arcade-font fighter-name">ARCHIVES</div>
+        <p style="font-size:0.8rem; color:#666;">Preuves</p>
+      </div>
+    </div>
+    <div class="mega-footer">
+      <div class="arrows-container"><div class="arrow">⬇️</div><div class="arrow">⬇️</div><div class="arrow">⬇️</div></div>
+      <button class="btn-question" onclick="window.location.href='contact.html'">UNE QUESTION ? CLIQUE !</button>
+      <div class="arrows-container" style="margin-top: 15px; transform: rotate(180deg);"><div class="arrow">⬇️</div><div class="arrow">⬇️</div><div class="arrow">⬇️</div></div>
+    </div>
+  </section>
+</div>
+<script src="Logic.js"></script>
+<script>
+  document.addEventListener('keydown', checkKonami);
+</script>
+</body>
+</html>

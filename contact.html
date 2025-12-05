@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retro ChatBot 9000</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #050505;
+      color: #33ff33;
+      font-family: 'VT323', monospace;
+      overflow: hidden; /* Prevent body scroll, handle inside chat */
+    }
+
+    /* Effet écran cathodique (CRT) */
+    .crt::before {
+      content: " ";
+      display: block;
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      right: 0;
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+      z-index: 10;
+      background-size: 100% 2px, 3px 100%;
+      pointer-events: none;
+    }
+
+    /* Scintillement */
+    @keyframes flicker {
+      0% { opacity: 0.97; }
+      5% { opacity: 0.95; }
+      10% { opacity: 0.9; }
+      15% { opacity: 0.95; }
+      20% { opacity: 0.99; }
+      100% { opacity: 0.95; }
+    }
+
+    .screen-flicker {
+      animation: flicker 0.15s infinite;
+    }
+
+    /* Curseur clignotant */
+    .cursor-blink {
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Scrollbar rétro */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #001100;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #33ff33;
+      border: 1px solid #000;
+    }
+
+    /* Glow effect text */
+    .text-glow {
+      text-shadow: 0 0 5px #33ff33, 0 0 10px #33ff33;
+    }
+  </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center crt screen-flicker p-4">
+
+<!-- Cadre principal de l'ordinateur -->
+<div class="w-full max-w-3xl h-[80vh] border-4 border-[#33ff33] rounded-lg bg-[#0a0a0a] flex flex-col shadow-[0_0_20px_rgba(51,255,51,0.5)] relative z-0">
+
+  <!-- En-tête -->
+  <div class="bg-[#33ff33] text-black p-2 font-bold text-2xl flex justify-between items-center uppercase">
+    <span>TERMINAL v1.0</span>
+    <span>BOT_STATUS: [ONLINE]</span>
+  </div>
+
+  <!-- Zone de Chat -->
+  <div id="chat-box" class="flex-1 overflow-y-auto p-4 space-y-4 text-xl md:text-2xl">
+    <!-- Message de bienvenue -->
+    <div class="flex flex-col space-y-1">
+      <span class="text-xs opacity-70">SYSTÈME:</span>
+      <p>>> Initialisation du protocole de discussion...</p>
+      <p>>> Pose une question courte (moins de 9 mots). Sinon, je me casse.</p>
+    </div>
+  </div>
+
+  <!-- Zone de Saisie -->
+  <div class="border-t-4 border-[#33ff33] p-4 bg-black">
+    <div class="flex items-center space-x-2">
+      <span class="text-2xl">></span>
+      <input type="text" id="user-input"
+             class="w-full bg-transparent border-none outline-none text-[#33ff33] text-2xl font-mono placeholder-green-900"
+             placeholder="Tape ta commande ici..." autocomplete="off" autofocus>
+      <button id="send-btn" class="border-2 border-[#33ff33] text-[#33ff33] px-4 py-1 hover:bg-[#33ff33] hover:text-black transition-colors uppercase font-bold text-xl">
+        ENVYER
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const chatBox = document.getElementById('chat-box');
+  const userInput = document.getElementById('user-input');
+  const sendBtn = document.getElementById('send-btn');
+
+  // Les excuses si > 7 mots
+  const excuses = [
+    "Nan désolé, j'ai la flemme.",
+    "Nan désolé, j'ai piscine.",
+    "J'ai la flemme, reviens plus tard.",
+    "Je ne lis pas les romans, mec.",
+  ];
+
+  // Fonction pour ajouter un message à l'écran
+  function addMessage(text, isUser = false) {
+    const div = document.createElement('div');
+    div.className = `flex flex-col space-y-1 ${isUser ? 'items-end' : 'items-start'}`;
+
+    const label = document.createElement('span');
+    label.className = "text-xs opacity-70";
+    label.innerText = isUser ? "UTILISATEUR:" : "BOT_RETRO:";
+
+    const bubble = document.createElement('div');
+    // Style différent pour l'utilisateur et le bot
+    if (isUser) {
+      bubble.className = "border border-[#33ff33] p-2 max-w-[80%] text-right bg-[#002200]";
+    } else {
+      bubble.className = "text-glow p-2 max-w-[90%]";
+    }
+
+    bubble.innerText = isUser ? text : ">> " + text;
+
+    div.appendChild(label);
+    div.appendChild(bubble);
+    chatBox.appendChild(div);
+
+    // Scroll vers le bas
+    chatBox.scrollTop = chatBox.scrollHeight;
+  }
+
+  // Logique principale du bot
+  function processBotResponse(text) {
+    // Nettoyer le texte et diviser en mots (en enlevant les espaces vides)
+    const words = text.trim().split(/\s+/);
+    const wordCount = words.length;
+
+    if (wordCount === 0) return;
+
+    // Délai simulé pour faire "vrai"
+    setTimeout(() => {
+      if (wordCount >= 9) {
+        // CAS 1 : 9 mots ou plus -> Excuse aléatoire
+        const randomExcuse = excuses[Math.floor(Math.random() * excuses.length)];
+        addMessage(randomExcuse);
+      } else {
+        // CAS 2 : Moins de 9 mots -> Insérer des ??? tous les 4 mots
+        let response = "";
+
+        // On reconstruit la phrase
+        // Note: Le prompt dit "répond à ma question".
+        // Comme c'est un bot simple JS sans IA, il va "perroquet" la phrase de l'utilisateur avec le style demandé.
+        // C'est souvent ce qu'on attend d'un exercice de manipulation de string.
+
+        for (let i = 0; i < words.length; i++) {
+          response += words[i];
+
+          // Ajouter ??? tous les 4 mots (index 3, 7, 11...)
+          // (i + 1) car l'index commence à 0
+          if ((i + 1) % 4 === 0) {
+            response += " ???";
+          }
+
+          // Ajouter un espace entre les mots s'il reste des mots
+          if (i < words.length - 1) {
+            response += " ";
+          }
+        }
+
+        // Ajouter un petit suffixe ironique
+        addMessage(response + " (t'es serieux mec ?????)");
+      }
+    }, 600); // 600ms de délai
+  }
+
+  // Gestion de l'envoi
+  function handleSend() {
+    const text = userInput.value;
+    if (text.trim() === "") return;
+
+    addMessage(text, true); // Afficher message user
+    processBotResponse(text); // Traiter réponse bot
+    userInput.value = ""; // Vider l'input
+    userInput.focus();
+  }
+
+  // Écouteurs d'événements
+  sendBtn.addEventListener('click', handleSend);
+
+  userInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') {
+      handleSend();
+    }
+  });
+
+</script>
+</body>
+</html>

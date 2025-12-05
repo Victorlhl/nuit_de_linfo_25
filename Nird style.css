@@ -1,0 +1,345 @@
+/* =========================================
+   STYLE.CSS - Design Global
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Black+Ops+One&family=Courier+Prime&display=swap');
+
+:root {
+    --bg-color: #1a1a1a;
+    --nird-green: #00ff41;
+    --nird-pink: #ff0055;
+    --nird-blue: #00ccff;
+    --nird-yellow: #ffcc00;
+    --alert-red: #ff3300;
+    --sf-gradient: linear-gradient(180deg, #fce300 0%, #ff5e00 50%, #b20000 100%);
+    --terminal-green: #0f0;
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000;
+    color: white;
+    font-family: 'VT323', monospace;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+h1, h2, h3, .arcade-font {
+    font-family: 'Press Start 2P', cursive;
+    text-transform: uppercase;
+    line-height: 1.4;
+}
+
+a { color: var(--nird-yellow); text-decoration: none; border-bottom: 1px dashed var(--nird-yellow); }
+a:hover { background: var(--nird-yellow); color: #000; }
+
+/* --- CRT EFFECT --- */
+.crt-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+    z-index: 999;
+    animation: flicker 0.15s infinite;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.97; }
+    100% { opacity: 1; }
+}
+
+/* --- CABINET FRAME --- */
+#game-cabinet {
+    width: 100%;
+    max-width: 1024px;
+    height: 100%;
+    max-height: 800px;
+    position: relative;
+    background: #111;
+    border: 4px solid #333;
+    box-shadow: 0 0 50px rgba(0, 255, 65, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* --- SECTIONS GLOBALES --- */
+.screen {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 20px;
+    align-items: center;
+    text-align: center;
+    background-size: cover;
+    background-position: center;
+    overflow-y: auto;
+}
+.screen::-webkit-scrollbar { width: 0px; }
+
+/* --- PAGE INTRO --- */
+#screen-intro {
+    justify-content: flex-start;
+    padding-top: 50px;
+    /* UTILISATION DE TON IMAGE ICI */
+    background-image: url('image.png');
+    background-size: cover;
+    background-position: center bottom;
+}
+
+.logo-nird-sf {
+    font-family: 'Black Ops One', cursive;
+    font-size: 8rem;
+    line-height: 1;
+    margin-bottom: 10px;
+    margin-top: 50px;
+    background: var(--sf-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-stroke: 4px black;
+    filter: drop-shadow(5px 5px 0px #000);
+    transform: skew(-10deg) rotate(-2deg);
+    z-index: 10;
+}
+
+.logo-subtitle {
+    font-family: 'Press Start 2P', cursive;
+    color: #fff;
+    text-shadow: 2px 2px #000, -2px -2px #000, 2px -2px #000, -2px 2px #000;
+    margin-top: 0;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    background: rgba(0,0,0,0.6);
+    padding: 5px 10px;
+    z-index: 10;
+}
+
+.insert-coin-container {
+    margin-top: auto;
+    margin-bottom: 60px;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    z-index: 10;
+}
+
+.insert-coin {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1rem; /* TAILLE RÉDUITE */
+    color: yellow;
+    background: linear-gradient(to bottom, #ff3300, #990000);
+    padding: 10px 20px; /* TAILLE RÉDUITE */
+    border: 3px solid #fff;
+    box-shadow: 0 0 15px #ff3300, inset 0 0 5px #ffff00;
+    cursor: pointer;
+    text-transform: uppercase;
+    animation: blinkRed 0.6s infinite alternate;
+    text-shadow: 2px 2px 0 #000;
+    transform: skew(-5deg);
+}
+.insert-coin:hover { transform: scale(1.1) skew(-5deg); background: linear-gradient(to bottom, #ff5e00, #cc2200); }
+@keyframes blinkRed { 0% { opacity: 1; border-color: #fff; box-shadow: 0 0 20px red; } 100% { opacity: 0.8; border-color: yellow; box-shadow: 0 0 50px orange; } }
+
+/* --- PAGE MENU (SELECT) --- */
+#screen-select {
+    justify-content: flex-start;
+    padding-top: 40px;
+    background-color: #050011;
+    background-image: linear-gradient(rgba(255, 0, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 0, 255, 0.1) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+.select-title {
+    color: #fff;
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+    text-shadow: 2px 2px #000;
+    background: rgba(0,0,0,0.8);
+    padding: 10px 20px;
+    border: 2px solid #fff;
+}
+
+.fighters-grid {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.fighter-card {
+    width: 160px;
+    height: 220px;
+    border: 4px solid #444;
+    background: #222;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.2s, border-color 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    box-shadow: 4px 4px 10px rgba(0,0,0,0.5);
+}
+.fighter-card:hover, .fighter-card.selected {
+    border-color: var(--nird-green);
+    transform: scale(1.05);
+    background: #2a2a2a;
+    box-shadow: 0 0 15px var(--nird-green);
+    z-index: 10;
+}
+.fighter-icon { font-size: 3rem; margin-top: 20px; }
+.fighter-name { font-size: 0.7rem; color: #aaa; text-align: center; }
+.fighter-card:hover .fighter-name, .fighter-card.selected .fighter-name { color: white; background: var(--nird-pink); }
+
+/* --- FOOTER CLIGNOTANT --- */
+.mega-footer {
+    width: 100%;
+    max-width: 800px;
+    margin-top: auto;
+    margin-bottom: 40px;
+    padding: 20px;
+    background: rgba(0,0,0,0.8);
+    border: 4px dashed red;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: borderFlash 0.5s infinite;
+}
+.arrows-container { display: flex; gap: 40px; margin-bottom: 15px; }
+.arrow { font-size: 3rem; color: red; animation: arrowFlash 0.3s infinite alternate; }
+.btn-question {
+    background: yellow; color: red; font-family: 'Press Start 2P', cursive; font-size: 1.2rem;
+    padding: 20px 30px; border: 5px solid red; cursor: pointer; text-transform: uppercase;
+    box-shadow: 0 0 20px orange; animation: btnFlash 0.2s infinite;
+}
+.btn-question:hover { transform: scale(1.1); }
+@keyframes arrowFlash { from { transform: translateY(0); opacity: 1; } to { transform: translateY(10px); opacity: 0.5; } }
+@keyframes btnFlash { 0% { background: yellow; color: red; border-color: red; } 50% { background: red; color: yellow; border-color: yellow; } 100% { background: yellow; color: red; border-color: red; } }
+@keyframes borderFlash { 0% { border-color: red; } 50% { border-color: yellow; } 100% { border-color: red; } }
+
+/* --- PAGE STAGE & CONTACT --- */
+#screen-stage, #screen-contact-page, #screen-secret {
+    justify-content: flex-start;
+    text-align: left;
+    position: relative;
+    image-rendering: pixelated;
+}
+.stage-header {
+    display: flex; justify-content: space-between; width: 100%;
+    background: rgba(0,0,0,0.8); padding: 10px; border-bottom: 4px solid var(--nird-green); margin-bottom: 10px;
+}
+.health-bar { width: 150px; height: 20px; background: #550000; border: 2px solid white; }
+.health-fill { width: 100%; height: 100%; background: var(--nird-yellow); transition: width 0.5s; }
+.stage-content {
+    background: rgba(0, 0, 0, 0.95); border: 2px solid var(--nird-blue); padding: 20px; width: 100%;
+    max-width: 900px; font-size: 1.2rem; line-height: 1.4; height: 60vh; overflow-y: auto; box-shadow: 10px 10px 0 rgba(0,0,0,0.5);
+}
+.stage-content h3 { color: var(--nird-yellow); border-bottom: 2px dashed #444; padding-bottom: 5px; margin-top: 0; font-size: 1rem; }
+.stage-content ul { padding-left: 20px; }
+.stage-content li { margin-bottom: 10px; }
+.stage-content strong { color: var(--nird-green); }
+
+.stage-actions { margin-top: 15px; display: flex; gap: 20px; justify-content: center; width: 100%; }
+.btn-action {
+    background: var(--nird-pink); color: white; border: none; padding: 15px 20px;
+    font-family: 'Press Start 2P', cursive; font-size: 0.8rem; cursor: pointer; box-shadow: 4px 4px 0 #000; text-transform: uppercase;
+}
+.btn-action:hover { background: #d40045; transform: translateY(2px); }
+.btn-back { background: #444; }
+
+/* --- PAGE SECRET --- */
+#screen-secret {
+    background-color: #000;
+    background-image: repeating-linear-gradient(0deg, transparent 0px, transparent 1px, rgba(0, 255, 0, 0.1) 1px, rgba(0, 255, 0, 0.1) 2px);
+    justify-content: center; align-items: center; text-align: center;
+}
+.secret-terminal {
+    font-family: 'Courier Prime', monospace; color: var(--terminal-green);
+    text-shadow: 0 0 5px var(--terminal-green); border: 2px solid var(--terminal-green);
+    padding: 40px; background: rgba(0, 20, 0, 0.9); max-width: 800px;
+}
+.typing-effect { overflow: hidden; white-space: pre-wrap; margin: 0 auto; letter-spacing: .15em; }
+
+/* --- RESPONSIVE --- */
+@media (max-width: 600px) {
+    .logo-nird-sf { font-size: 5rem; }
+    .fighters-grid { gap: 10px; }
+    .fighter-card { width: 140px; height: 180px; }
+    .stage-content { font-size: 1rem; }
+    .insert-coin { font-size: 1rem; padding: 10px; }
+    .arrow { font-size: 1.5rem; }
+    .btn-question { font-size: 0.8rem; padding: 10px; }
+}
+
+body {
+    background-color: #050505;
+    color: #33ff33;
+    font-family: 'VT323', monospace;
+    overflow: hidden;
+}
+
+/* Effet écran cathodique (CRT) */
+.crt::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+    linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    z-index: 10;
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none;
+}
+
+/* Scintillement */
+@keyframes flicker {
+    0% { opacity: 0.97; }
+    5% { opacity: 0.95; }
+    10% { opacity: 0.9; }
+    15% { opacity: 0.95; }
+    20% { opacity: 0.99; }
+    100% { opacity: 0.95; }
+}
+
+.screen-flicker {
+    animation: flicker 0.15s infinite;
+}
+
+/* Scrollbar rétro */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: #001100;
+}
+::-webkit-scrollbar-thumb {
+    background: #33ff33;
+    border: 1px solid #000;
+}
+
+/* Effet de lueur sur le texte */
+.text-glow {
+    text-shadow: 0 0 5px #33ff33, 0 0 10px #33ff33;
+}
+

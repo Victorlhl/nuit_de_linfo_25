@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIRD QUEST - Mission</title>
+  <link rel="stylesheet" href="Nird%20style.css">
+</head>
+<body>
+<div class="crt-overlay"></div>
+<div id="game-cabinet">
+  <section id="screen-stage" class="screen">
+    <div class="stage-header">
+      <div style="color: var(--nird-yellow)">RESISTANCE</div>
+      <div style="color: #fff" id="stage-title-display">LOADING...</div>
+      <div class="health-bar"><div class="health-fill" id="health-fill"></div></div>
+    </div>
+    <div class="stage-content" id="stage-text"></div>
+    <div class="stage-actions">
+
+      <button class="btn-action btn-back" onclick="window.location.href='menu.html'">RETOUR</button>
+    </div>
+  </section>
+</div>
+<script src="Logic.js"></script>
+<script>
+  // Charger le contenu selon l'URL (?mission=xyz)
+  loadMission();
+  document.addEventListener('keydown', (e) => {
+    if(e.code === 'Escape') window.location.href='menu.html';
+  });
+</script>
+</body>
+</html>
